@@ -40,23 +40,88 @@ p{line-height:1.8;font-size:15px}
 .bulb{width:13px;height:17px;border-radius:50%;background:#ffe8a3;box-shadow:0 0 18px 7px #ffd77a;animation:glow 1.4s infinite alternate}
 .bulb:nth-child(2n){animation-delay:.5s;background:#ffd5e2;box-shadow:0 0 18px 7px #f3a9c4}
 @keyframes glow{to{opacity:.55;filter:brightness(.8)}}
-.cake-stage{width:min(330px,90vw);height:270px;margin:20px auto 12px;position:relative}
-.cake-plate{position:absolute;bottom:27px;left:7%;width:86%;height:25px;border-radius:50%;background:linear-gradient(#fff,#e8cbd5);box-shadow:0 9px 15px #8f52632b}
-.cake-bottom{position:absolute;bottom:49px;left:16%;width:68%;height:105px;border-radius:13px 13px 24px 24px;background:linear-gradient(90deg,#d98ba7,#f8c7d7 48%,#d98ba7);box-shadow:inset 0 -13px #c87998}
-.cake-top{position:absolute;bottom:139px;left:16%;width:68%;height:42px;border-radius:50%;background:linear-gradient(#fff8f8,#f4c3d3);border-bottom:7px solid #e6a6bc}
-.drip{position:absolute;top:17px;left:12%;width:76%;display:flex;justify-content:space-around;color:#fff9fa;font-size:20px}
-.cake-writing{position:absolute;bottom:87px;left:0;width:100%;font-family:'Playfair Display',serif;font-size:18px;color:#fff8fa;letter-spacing:1px}
-.candle-row{position:absolute;bottom:176px;left:50%;transform:translateX(-50%);display:flex;gap:27px;z-index:3}
-.candle{height:48px;width:12px;border-radius:4px;background:repeating-linear-gradient(45deg,#fff 0 5px,#e99ab6 5px 10px);position:relative}
-.flame{position:absolute;left:-2px;top:-23px;width:16px;height:22px;border-radius:55% 55% 45% 45%;background:radial-gradient(ellipse at 50% 70%,#fff9bd 0 18%,#ffbd54 45%,#ff805e 78%);box-shadow:0 0 18px 5px #ffc66c;animation:flicker .55s infinite alternate;transform-origin:50% 100%}
-@keyframes flicker{to{transform:rotate(6deg) scale(.88)}}
-.smoke{display:none;position:absolute;top:-26px;left:0;color:#b9aab0;font-size:20px;animation:smoke 1.5s ease-out}
-@keyframes smoke{to{transform:translateY(-35px);opacity:0}}
-.cake-stage.blown .flame{display:none}
-.cake-stage.blown .smoke{display:block}
-.cake-stage.cut .cake-bottom:after{content:"";position:absolute;right:-10px;top:5px;width:55px;height:85px;background:#f9dce6;border-left:3px solid #fff6f8;clip-path:polygon(0 0,100% 50%,0 100%)}
-.cake-stage.cut .cake-top{transform:translateX(-3px)}
-.cake-stage.cut{animation:celebrate .5s ease}
+.cake-plate {
+  position:absolute;
+  bottom:27px;
+  left:7%;
+  width:86%;
+  height:25px;
+  border-radius:50%;
+  background:linear-gradient(#fff,#e8cbd5);
+  box-shadow:0 9px 15px #8f52632b;
+}
+
+.cake-bottom {
+  position:absolute;
+  bottom:49px;
+  left:16%;
+  width:68%;
+  height:105px;
+  border-radius:18px 18px 25px 25px;
+  background:linear-gradient(90deg,#d982a5,#ffd1df 48%,#d982a5);
+  box-shadow:inset 0 -12px #c87998, 0 8px 12px #b85e8030;
+}
+
+.cake-bottom:before {
+  content:"";
+  position:absolute;
+  top:-10px;
+  left:0;
+  width:100%;
+  height:25px;
+  border-radius:50%;
+  background:#fff0f5;
+  box-shadow:0 5px #f5b8cd;
+}
+
+.cake-top {
+  position:absolute;
+  bottom:139px;
+  left:16%;
+  width:68%;
+  height:42px;
+  border-radius:50%;
+  background:linear-gradient(#fffafd,#f4c3d3);
+  border-bottom:7px solid #e6a6bc;
+}
+
+.drip {
+  position:absolute;
+  top:17px;
+  left:12%;
+  width:76%;
+  display:flex;
+  justify-content:space-around;
+  color:#fff;
+  font-size:20px;
+}
+
+.cake-writing {
+  position:absolute;
+  bottom:87px;
+  left:0;
+  width:100%;
+  font-family:'Playfair Display',serif;
+  font-size:18px;
+  color:#fff8fa;
+  letter-spacing:1px;
+}
+
+.cake-stage.cut .cake-bottom:after {
+  content:"";
+  position:absolute;
+  right:25px;
+  top:12px;
+  width:3px;
+  height:65px;
+  background:#fff0f5;
+  border-radius:50%;
+  transform:rotate(-8deg);
+}
+
+.cake-stage.cut {
+  animation:celebrate .5s ease;
+}
 @keyframes celebrate{50%{transform:scale(1.04)}}
 .wish{min-height:30px;color:#a95175;font-family:'Playfair Display',serif;font-size:20px;margin:12px}
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:570px;margin:25px auto}
