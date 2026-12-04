@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff1f5">
+<title>365 Days of Us ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+:root{--pink:#e9a5bd;--rose:#b85e80;--ink:#75475b;--cream:#fffaf7;--gold:#d8b779}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff5f7;color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#d88da9 1px,transparent 1px);background-size:22px 22px;z-index:-1}
+button{font:inherit;cursor:pointer}
+.screen{min-height:100svh;display:none;align-items:center;justify-content:center;text-align:center;padding:34px 18px;position:relative;overflow:hidden}
+.screen.active{display:flex;animation:appear .8s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.wrap{width:min(720px,100%);margin:auto;position:relative;z-index:2}
+.eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#b77a91}
+h1,h2,.serif{font-family:'Playfair Display',Georgia,serif;font-weight:500}
+h1{font-size:clamp(42px,9vw,76px);line-height:1.04;color:#a95175;margin:18px 0}
+h2{font-size:clamp(30px,7vw,48px);line-height:1.15;margin:12px 0;color:#a95175}
+p{line-height:1.8;font-size:15px}
+.sub{max-width:490px;margin:12px auto 24px;color:#916879}
+.btn{border:1px solid #e8b4c7;border-radius:999px;padding:13px 23px;background:linear-gradient(135deg,#d77d9e,#bd6c91);color:white;box-shadow:0 8px 22px #c67b982c;transition:.25s;margin:7px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 25px #c67b9840}
+.btn.ghost{background:#fff9fb;color:#a95175}
+.tiny{font-size:12px;color:#ad8292}
+.hero-heart{font-size:76px;display:block;margin:20px auto;filter:drop-shadow(0 8px 15px #d98baa55);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.corner{position:absolute;font-size:25px;opacity:.75;animation:float 4s ease-in-out infinite}
+.c1{top:12%;left:9%}.c2{top:18%;right:10%;animation-delay:1s}.c3{bottom:14%;left:13%;animation-delay:2s}.c4{bottom:12%;right:12%;animation-delay:.5s}
+.envelope{font-size:100px;cursor:pointer;display:inline-block;filter:drop-shadow(0 12px 15px #c7789633);animation:float 2.6s infinite}
+.paper{background:#fffdfb;border:1px solid #f0dce4;border-radius:22px;padding:clamp(22px,5vw,42px);box-shadow:0 18px 55px #9d5a7620;text-align:left;line-height:1.95}
+.paper p{font-size:15px}
+.signature{text-align:right;font-family:'Playfair Display',serif;font-style:italic;color:#a95175;font-size:21px}
+.lights-bg{background:radial-gradient(ellipse at top,#fff2c9 0,#fff5f7 50%,#f8e6ee 100%)}
+.string-lights{position:absolute;top:0;left:0;width:100%;height:100px;display:flex;justify-content:space-around;align-items:flex-start;padding-top:20px}
+.bulb{width:13px;height:17px;border-radius:50%;background:#ffe8a3;box-shadow:0 0 18px 7px #ffd77a;animation:glow 1.4s infinite alternate}
+.bulb:nth-child(2n){animation-delay:.5s;background:#ffd5e2;box-shadow:0 0 18px 7px #f3a9c4}
+@keyframes glow{to{opacity:.55;filter:brightness(.8)}}
+
+/* Two-tier cartoon cake inspired by your reference */
+.cake-stage{
+  width:min(390px,94vw);
+  height:360px;
+  margin:16px auto 8px;
+  position:relative;
+  isolation:isolate;
+}
+.cake-plate{
+  position:absolute;
+  bottom:20px;
+  left:3%;
+  width:94%;
+  height:30px;
+  border:2px solid #68434e;
+  border-radius:50%;
+  background:linear-gradient(#fff,#f3e8e9);
+  box-shadow:0 10px 15px #8f52632b;
+  z-index:1;
+}
+.cake-bottom{
+  position:absolute;
+  bottom:38px;
+  left:11%;
+  width:78%;
+  height:126px;
+  overflow:hidden;
+  border:2px solid #68434e;
+  border-radius:22px 22px 30px 30px;
+  background:linear-gradient(90deg,#fff8ef,#fffdf8 48%,#f7eee7);
+  box-shadow:inset -10px 0 15px #e6d5d5,inset 10px 0 15px #fff;
+  z-index:2;
+}
+.cake-bottom:before{
+  content:"";
+  position:absolute;
+  top:-17px;
+  left:-2px;
+  width:calc(100% + 4px);
+  height:37px;
+  border:2px solid #68434e;
+  border-radius:50%;
+  background:linear-gradient(#fff,#f8e9e8);
+  z-index:2;
+}
+.bottom-icing{
+  position:absolute;
+  top:5px;
+  left:0;
+  width:100%;
+  height:61px;
+  background:linear-gradient(180deg,#ff9bc2,#f36da5);
+  clip-path:polygon(0 0,100% 0,100% 68%,96% 75%,91% 69%,86% 100%,80% 73%,73% 80%,66% 69%,59% 96%,52% 73%,45% 83%,38% 69%,31% 100%,24% 74%,17% 83%,10% 69%,5% 80%,0 70%);
+  filter:drop-shadow(0 2px 0 #68434e);
+  z-index:4;
+}
+.cake-bottom:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(ellipse at 20% 80%,#ffffff55,transparent 45%);
+  pointer-events:none;
+  z-index:5;
+}
+.cake-middle{
+  position:absolute;
+  bottom:153px;
+  left:25%;
+  width:50%;
+  height:100px;
+  overflow:hidden;
+  border:2px solid #68434e;
+  border-radius:19px 19px 23px 23px;
+  background:linear-gradient(90deg,#fff8ef,#fffdf8 50%,#f7eee7);
+  box-shadow:inset -8px 0 12px #e8d8d8,inset 8px 0 12px #fff;
+  z-index:5;
+}
+.cake-middle:before{
+  content:"";
+  position:absolute;
+  top:-16px;
+  left:-2px;
+  width:calc(100% + 4px);
+  height:34px;
+  border:2px solid #68434e;
+  border-radius:50%;
+  background:#fffaf5;
+  z-index:2;
+}
+.top-icing{
+  position:absolute;
+  top:7px;
+  left:0;
+  width:100%;
+  height:46px;
+  background:linear-gradient(180deg,#ff9bc2,#f36da5);
+  clip-path:polygon(0 0,100% 0,100% 68%,94% 75%,87% 67%,80% 100%,72% 71%,64% 82%,56% 68%,48% 98%,39% 72%,31% 81%,23% 67%,15% 100%,8% 72%,0 80%);
+  filter:drop-shadow(0 2px 0 #68434e);
+  z-index:3;
+}
+.cake-top{
+  position:absolute;
+  bottom:235px;
+  left:24%;
+  width:52%;
+  height:43px;
+  border:2px solid #68434e;
+  border-radius:50%;
+  background:linear-gradient(#ffb0ce,#f87eaf);
+  box-shadow:inset 0 5px 8px #fff7;
+  z-index:7;
+}
+.toppings{
+  position:absolute;
+  left:22%;
+  bottom:237px;
+  width:56%;
+  height:69px;
+  z-index:9;
+}
+.cream{
+  position:absolute;
+  width:43px;
+  height:31px;
+  border:1.5px solid #68434e;
+  border-radius:55% 55% 42% 42%;
+  background:radial-gradient(ellipse at 45% 25%,#fff 0 24%,#fffaf0 58%,#e8ded7 100%);
+  box-shadow:inset 0 -4px 4px #d9c9c4;
+}
+.cream:before{
+  content:"";
+  position:absolute;
+  left:5px;
+  right:5px;
+  top:7px;
+  height:15px;
+  border-radius:50%;
+  border-top:4px solid #fff;
+  border-bottom:3px solid #e6dad4;
+}
+.cream:after{
+  content:"";
+  position:absolute;
+  left:14px;
+  top:-12px;
+  width:15px;
+  height:15px;
+  border:2px solid #68434e;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 28%,#ff7777,#e51d32 65%,#a80f29);
+  box-shadow:0 1px 2px #68434e;
+}
+.cream.c-a{left:0;top:28px}
+.cream.c-b{left:19%;top:8px}
+.cream.c-c{left:39%;top:30px}
+.cream.c-d{left:59%;top:8px}
+.cream.c-e{right:0;top:28px}
+.cake-candle-shadow{
+  position:absolute;
+  left:calc(50% - 13px);
+  bottom:247px;
+  width:26px;
+  height:9px;
+  border-radius:50%;
+  background:#68434e44;
+  z-index:10;
+}
+.candle-row{
+  position:absolute;
+  left:50%;
+  bottom:254px;
+  transform:translateX(-50%);
+  z-index:12;
+}
+.candle{
+  height:76px;
+  width:17px;
+  border:2px solid #5b3540;
+  border-radius:7px;
+  background:repeating-linear-gradient(135deg,#fff 0 9px,#ee3652 9px 17px);
+  position:relative;
+  box-shadow:2px 2px 0 #a64c60;
+}
+.flame{
+  position:absolute;
+  left:1px;
+  top:-27px;
+  width:13px;
+  height:21px;
+  border:1px solid #6c3b34;
+  border-radius:55% 55% 48% 48%;
+  background:radial-gradient(ellipse at 50% 70%,#fff9bd 0 15%,#ffc14e 45%,#ff653f 78%);
+  box-shadow:0 0 16px 5px #ffc66c;
+  animation:flicker .55s infinite alternate;
+  transform-origin:50% 100%;
+}
+@keyframes flicker{to{transform:rotate(6deg) scale(.88)}}
+.smoke{
+  display:none;
+  position:absolute;
+  top:-28px;
+  left:0;
+  color:#b9aab0;
+  font-size:20px;
+  animation:smoke 1.5s ease-out;
+}
+@keyframes smoke{to{transform:translateY(-35px);opacity:0}}
+.cake-stage.blown .flame{display:none}
+.cake-stage.blown .smoke{display:block}
+.cake-slice{
+  position:absolute;
+  right:8%;
+  bottom:48px;
+  width:58px;
+  height:91px;
+  background:linear-gradient(90deg,#fff5ed 0 33%,#f58ab3 34% 48%,#fff5ed 49%);
+  border:2px solid #68434e;
+  clip-path:polygon(0 0,100% 48%,0 100%);
+  opacity:0;
+  transform:translateX(0);
+  transition:all .55s ease;
+  z-index:6;
+}
+.cake-stage.cut .cake-slice{
+  opacity:1;
+  transform:translateX(23px) rotate(4deg);
+}
+.cake-stage.cut{animation:celebrate .5s ease}
+@keyframes celebrate{50%{transform:scale(1.035)}}
+.wish{min-height:30px;color:#a95175;font-family:'Playfair Display',serif;font-size:20px;margin:12px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:570px;margin:25px auto}
+.polaroid{background:#fff;padding:9px 9px 15px;box-shadow:0 9px 24px #8f526326;transform:rotate(-2deg)}
+.polaroid:nth-child(even){transform:rotate(2deg)}
+.polaroid img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#f6e6eb}
+.polaroid span{display:block;font-family:'Playfair Display',serif;font-size:14px;padding-top:10px;color:#986079}
+.music{position:fixed;right:16px;bottom:16px;z-index:20;border:1px solid #edc4d2;background:#fffafc;color:#a95175;border-radius:999px;padding:11px 15px;box-shadow:0 7px 20px #96556d24;font-size:12px}
+.music.playing{background:#a95175;color:white}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:#bd6c91;z-index:30;transition:width .4s}
+.floaties{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+.floaty{position:absolute;bottom:-30px;animation:rise 7s linear forwards;opacity:.8}
+@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+.final-heart{font-size:80px;animation:beat 1.2s infinite}
+@keyframes beat{50%{transform:scale(1.12)}}
+@media(max-width:420px){.gallery{gap:12px}.cake-stage{transform:scale(.91);transform-origin:top center;margin-top:10px;margin-bottom:-22px}.music{bottom:10px;right:10px}.cake-stage.cut{animation:celebrate .5s ease}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="floaties" id="floaties"></div>
+<!-- Add your own permitted MP3 at music/oursong.mp3 -->
+<audio id="song" loop preload="none">
+  <source src="music/oursong.mp3" type="audio/mpeg">
+</audio>
+<button class="music" id="musicBtn" onclick="toggleMusic()">♫ Play our song</button>
+
+<section class="screen active" id="s1">
+ <span class="corner c1">🎀</span><span class="corner c2">♡</span><span class="corner c3">🌷</span><span class="corner c4">✨</span>
+ <div class="wrap">
+  <div class="eyebrow">A little website, made with love</div>
+  <span class="hero-heart">🧸💗</span>
+  <h1>365 days<br><i>of us</i></h1>
+  <p class="sub">To my favourite person, my safest place and my forever kind of love.</p>
+  <button class="btn" onclick="go(2)">Enter our little world ♡</button>
+  <p class="tiny">made with a whole lot of love</p>
+ </div>
+</section>
+
+<section class="screen" id="s2">
+ <div class="wrap">
+  <div class="eyebrow">A tiny surprise for you</div>
+  <h2>Someone has a letter for you...</h2>
+  <div class="envelope" onclick="go(3)" role="button" aria-label="Open love letter">💌</div>
+  <p class="sub">Tap the envelope to open it ♡</p>
+  <button class="btn ghost" onclick="go(3)">Open my letter</button>
+ </div>
+</section>
+
+<section class="screen" id="s3">
+ <div class="wrap">
+  <div class="eyebrow">Straight from my heart</div>
+  <h2>To my handsome mann ♡</h2>
+  <div class="paper">
+   <p>Happy first anniversary hubbyyy 🥹❤️🧿</p>
+   <p>I wish ki tuc hmesha khush te baba ji sanu eda hi naal rkhn😌💕 dino din mnu tade nl pyar vdi ja rehaaa🫠🫀 tadi achayia te tade pyar ne mnu tade lyi deewana bna ta aa🫣🩷 tadi eyes ch jdo mei dekhdi aa n kithe hor dekhn nu e ni jee krda🫠💘👀</p>
+   <p>mnu aj v oh din ni bhulda jdo tuc propose kita c...oh meri life da best ni bestessttttt dayyy c sbto jada memorableee te khaass 🥹💕🪬</p>
+   <p>I loveee youuuu myyy babyyyy 😌❤️🫂💋 mei jina v tada kr pavagi osto hmesha vd kragi te tuhanuuu hmeshaaaaa pyaar krdi rvagiii 😌💕🌸😚🧿</p>
+   <p>Once again happy anniversary to myyy handsome mann 😌❤️🪬</p>
+   <div class="signature">Forever yours ♡</div>
+  </div>
+  <button class="btn" onclick="go(4)">Now let's celebrate ✨</button>
+ </div>
+</section>
+
+<section class="screen lights-bg" id="s4">
+ <div class="string-lights"><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i></div>
+ <div class="wrap">
+  <div class="eyebrow">Our little celebration</div>
+  <h2>Make a wish, my love ✨</h2>
+  <p class="sub">One year of us deserves the sweetest little celebration.</p>
+
+  <div class="cake-stage" id="cake">
+   <div class="cake-candle-shadow"></div>
+   <div class="candle-row">
+    <div class="candle"><i class="flame"></i><i class="smoke">〰</i></div>
+   </div>
+   <div class="cake-middle"><div class="top-icing"></div></div>
+   <div class="cake-top"></div>
+   <div class="toppings">
+    <i class="cream c-a"></i><i class="cream c-b"></i><i class="cream c-c"></i><i class="cream c-d"></i><i class="cream c-e"></i>
+   </div>
+   <div class="cake-bottom"><div class="bottom-icing"></div></div>
+   <div class="cake-slice"></div>
+   <div class="cake-plate"></div>
+  </div>
+
+  <div class="wish" id="wishText">Close your eyes and make a little wish 💗</div>
+  <div>
+   <button class="btn" onclick="makeWish()">✨ Make a wish</button>
+   <button class="btn ghost" onclick="blow()">🌬 Blow candles</button>
+   <button class="btn ghost" onclick="cut()">🍰 Cut our cake</button>
+  </div>
+  <p class="tiny" id="cakeHint">Make a wish → blow the candles → cut the cake</p>
+  <button class="btn" id="afterCake" style="display:none" onclick="go(5)">See our memories 📸</button>
+ </div>
+</section>
+
+<section class="screen" id="s5">
+ <div class="wrap">
+  <div class="eyebrow">Little moments, big memories</div>
+  <h2>Our tiny photo album 📸</h2>
+  <p class="sub">A few of my favourite memories with you.</p>
+  <div class="gallery">
+   <div class="polaroid"><img src="Snapchat-1520117842.jpg" alt="Our memory one" onerror="this.src=placeholder(1)"><span>my favourite moment ♡</span></div>
+   <div class="polaroid"><img src="Snapchat-1794530135.jpg" alt="Our memory two" onerror="this.src=placeholder(2)"><span>you & me, always</span></div>
+   <div class="polaroid"><img src="Snapchat-31431843.jpg" alt="Our memory three" onerror="this.src=placeholder(3)"><span>a day to remember</span></div>
+   <div class="polaroid"><img src="Snapchat-627128396.jpg" alt="Our memory four" onerror="this.src=placeholder(4)"><span>my person 🧿</span></div>
+  </div>
+  <button class="btn" onclick="go(6)">One last thing... 💌</button>
+ </div>
+</section>
+
+<section class="screen" id="s6">
+ <div class="wrap">
+  <div class="eyebrow">And here's my favourite part</div>
+  <div class="final-heart">💗</div>
+  <h1>One year down,<br><i>forever to go.</i></h1>
+  <p class="sub">Thank you for being my favourite hello, my happiest thought and a beautiful part of my life.</p>
+  <h2 style="font-size:30px">Happy First Anniversary, Hubbyyy! 🥹❤️</h2>
+  <p>Here's to many more chapters of us. 🎀</p>
+  <button class="btn" onclick="go(1)">Relive our little story ♡</button>
+ </div>
+</section>
+
+<script>
+let current=1,wished=false,blown=false,sliced=false;
+function go(n){
+ document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+ document.getElementById('s'+n).classList.add('active');
+ current=n;
+ document.getElementById('progress').style.width=((n-1)/5*100)+'%';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function makeWish(){
+ wished=true;
+ document.getElementById('wishText').textContent='A little wish for our forever... keep it in your heart 🥹✨';
+ confettiHearts();
+}
+function blow(){
+ const msg=document.getElementById('wishText');
+ if(!wished){msg.textContent='First make a wish, sweetheart! 💗';return;}
+ document.getElementById('cake').classList.add('blown');
+ blown=true;
+ msg.textContent='Yayyy! May all our wishes come true 🥹❤️';
+}
+function cut(){
+ const msg=document.getElementById('wishText');
+ if(!blown){msg.textContent='Waittt, blow the candles first! 🕯️';return;}
+ document.getElementById('cake').classList.add('cut');
+ sliced=true;
+ msg.textContent='A sweet little slice of our forever 🍰💕';
+ document.getElementById('cakeHint').textContent='The sweetest year one. And many more to come.';
+ document.getElementById('afterCake').style.display='inline-block';
+ confettiHearts();
+}
+function toggleMusic(){
+ const audio=document.getElementById('song'),btn=document.getElementById('musicBtn');
+ if(audio.paused){
+  audio.play().then(()=>{btn.textContent='♫ Music playing';btn.classList.add('playing')})
+  .catch(()=>{btn.textContent='Add music/oursong.mp3 first'});
+ }else{audio.pause();btn.textContent='♫ Play our song';btn.classList.remove('playing')}
+}
+function confettiHearts(){
+ for(let i=0;i<12;i++){
+  setTimeout(()=>{
+   const e=document.createElement('span');
+   e.className='floaty';e.textContent=['♡','💗','✨','🌸'][Math.floor(Math.random()*4)];
+   e.style.left=Math.random()*100+'%';e.style.fontSize=(15+Math.random()*18)+'px';
+   document.getElementById('floaties').appendChild(e);
+   setTimeout(()=>e.remove(),7000);
+  },i*90);
+ }
+}
+setInterval(()=>{
+ const e=document.createElement('span');
+ e.className='floaty';e.textContent=['♡','✧','🌸'][Math.floor(Math.random()*3)];
+ e.style.left=Math.random()*100+'%';e.style.fontSize=(13+Math.random()*13)+'px';
+ document.getElementById('floaties').appendChild(e);
+ setTimeout(()=>e.remove(),7000);
+},1500);
+function placeholder(n){
+ const colors=['#f5dce6','#f9e8ee','#efd9e5','#f8e2e8'];
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="500" height="600"><rect width="100%" height="100%" fill="${colors[(n-1)%4]}"/><text x="50%" y="47%" text-anchor="middle" font-size="65" fill="#b66b8a">♡</text><text x="50%" y="58%" text-anchor="middle" font-size="22" fill="#986079">your memory ${n}</text></svg>`;
+ return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+</script>
+</body>
+</html>
